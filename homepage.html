@@ -1,0 +1,72 @@
+<head>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <script>
+        const userID = 7; //???
+        let currentTime = new Date();
+
+        async function apiData(){
+            const fetchdata = await fetch("https://fakestoreapi.com/products");
+            const dataAPI = await fetchdata.json();
+            console.log(dataAPI);
+            grelha(dataAPI);
+            return dataAPI;
+        }
+        
+        function grelha(dataAPI){
+            dataAPI.forEach((product) => {
+                    let quantity = 0;
+
+                    const newCardDiv = document.createElement("div");
+                    newCardDiv.classList.add("product-card");
+
+                    const newImg= document.createElement("img");
+                    newImg.src= product.image;
+                    newImg.alt= product.description;
+                    newCardDiv.appendChild(newImg);
+
+                    const newName= document.createElement("h4");
+                    newName.append(product.title);
+                    newName.classList.add("titulo");
+                    newCardDiv.appendChild(newName);
+
+                    const newButton= document.createElement("button");
+                    newButton.append("Add to card");
+                    newButton.classList.add("button");
+                    newButton.onclick = () => {
+                        quantity = quantity + 1
+                        
+                        today = new Date();
+                        date = today.getFullYear() + "-" + today.getMonth() + "-" + today.getDay();
+                        products= [productId = product.id, quantity= quantity]
+
+                        fetch("https://fakestoreapi.com/carts/7",{
+                        method: "PUT", // método de update
+                        headers: {
+                        "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify(products,date,userID) // transforma o objeto JS em JSON
+                        })
+
+                        console.log("carrinho atualizado ", products,date,userID)
+                        } 
+                        
+                        newCardDiv.appendChild(newButton);
+
+                        document.body.prepend(newCardDiv); //o mais recente fica em cima!
+                })
+        }
+        apiData();
+
+        const newDiv = document.createElement("div");
+
+        const year= document.createElement("string");
+                    year.append("Copyright " + currentTime.getFullYear());
+                    year.classList.add("footer");
+                    newDiv.appendChild(year);
+
+        document.body.appendChild(newDiv);
+        
+    </script>
+</body>

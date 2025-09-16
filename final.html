@@ -1,0 +1,67 @@
+<head></head>
+<body>
+    <script>
+    
+
+        class  Ecommerce{
+            constructor(){
+                this.productList = [];
+                this.cart = [];
+            }
+            
+            addProduct(productname, productId, productPrice){
+
+                const product = {nome: productname, id: productId, price: productPrice};
+
+                this.productList.push(product)
+            }
+            
+            setProductPrice(productId, price) {
+
+               let newprice = this.productList.find(product => product.id === productId)
+               newprice.price = price; 
+         }  
+            getAllProducts(){
+                let allProducts = productList;
+                console.log(productList);
+                return allProducts;
+            }
+            getAllProductsNames(){
+                let productNames = this.productList.name.join(";");
+                console.log(productNames);
+                return productNames;
+        }
+            getProductByID(productId){
+                let wantedId = this.productList.find(product => product.id === productId)
+                console.log(wantedId);
+                return wantedId;
+            }
+            getProductsByPrice(initialPrice, finalPrice){ 
+               
+                let productBigInit = this.productList.filter(product => product.price >= initialPrice);
+
+                let productSmallFin = this.productList.filter(product => product.price <= finalPrice);
+                
+                let productByPrice = productBigInit.concat(productSmallFin);
+
+                console.log(productByPrice)
+
+                return productByPrice;
+            }
+
+            addProductToCart(product){
+                cart.push(product);
+                console.log(cart);
+            }
+
+            getCartTotalPrice(){
+                let totalPrice = 0;
+                this.cart.forEach((product) => {
+                    totalPrice = totalPrice + product.price
+                });
+                console.log(totalPrice);
+                return totalPrice;
+            }
+    }
+    </script>
+</body>
